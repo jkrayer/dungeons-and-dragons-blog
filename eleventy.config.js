@@ -84,6 +84,10 @@ export default async function(eleventyConfig) {
     return status !== "concluded";
   }
 
+  // STATIC ASSETS
+  eleventyConfig.addPassthroughCopy({"src/assets": "assets"});
+
+
   // FILTERS
   eleventyConfig.addFilter("firstParagraph", (content) => {
     const paragraphs = content.split(/<\/?p>/).filter(p => p.trim() !== "");
@@ -103,6 +107,7 @@ export default async function(eleventyConfig) {
       return `href=${quote}${postUrl}#footnote-${number}${quote}`;
     });
   });
+
 
   eleventyConfig.addFilter("filterTagList", (tags) => {
     return filterTagList(tags);
@@ -138,7 +143,12 @@ export default async function(eleventyConfig) {
     }
   });
   
-// COLLECTIONS
+  eleventyConfig.addFilter("formatDate", (date) => {
+    const d = date.toISOString().substring(0, 10).split("-");
+    return `${d[1]}/${d[2]}/${d[0]}`;
+  });
+
+  // COLLECTIONS
   eleventyConfig.addCollection("campaigns", function(collectionApi) {
     const campaignEntries = collectionApi.getFilteredByTag("campaign-entry");
 

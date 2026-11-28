@@ -29,7 +29,7 @@
             {# <div class="dateline"> #}
               on
               <time datetime="{{ post.date }}">
-                <span class="dateline-day">{{ post.data.date.toLocaleDateString() }}</span>
+                <span class="dateline-day">{{ post.data.date | formatDate }}</span>
               </time>
               {% if post.data.version %}
                 v. {{ post.data.version }}

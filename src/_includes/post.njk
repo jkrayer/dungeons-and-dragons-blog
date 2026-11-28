@@ -24,7 +24,7 @@
               {% if date %}
                 on
                 <time datetime="{{ date }}">
-                  <span class="dateline-day">{{ date.toLocaleDateString() }}</span>
+                  <span class="dateline-day">{{ date | formatDate }}</span>
                 </time>
               {% endif %}
             </div>
@@ -51,7 +51,7 @@
               {% for tag in tags %}
                 {% if loop.index > 2 %}
                   {% set tagUrl %}/tags/{{ tag | slug }}/{% endset %}
-                    <a href="{{ tagUrl | url }}" class="tag-list-link">{{ tag }}</a>
+                    <a href="{{ tagUrl | url }}" class="tag-list-link">{{ tag }}</a>{% if not loop.last %}, {% endif %}
                 {% endif %}
               {% endfor %}
             </p>
