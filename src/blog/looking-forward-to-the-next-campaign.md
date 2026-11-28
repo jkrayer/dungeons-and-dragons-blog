@@ -1,6 +1,5 @@
 ---
 title: "Looking Forward to the Next Campaign"
-draft: true
 description: 
 date: 2026-11-28
 author: "Jim"
